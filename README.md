@@ -1,9 +1,16 @@
 # ASP — Abdussalam Puthige Editorial Portal
 
-A single-page editorial / journalism homepage for Abdussalam Puthige
-(Editor-in-Chief, *Varthabharathi*). Bilingual layout (English + Kannada)
-with a featured interview, article grids, a Q&A section, Quran-in-Kannada
-translations, a latest-posts feed, and an author/video sidebar.
+An editorial / journalism site for Abdussalam Puthige (Editor-in-Chief,
+*Varthabharathi*). Bilingual (English + Kannada).
+
+## Pages
+
+- `index.html` — homepage: featured interview, popular/recent digest,
+  bilingual article grids, Q&A, Quran-in-Kannada, latest-posts feed,
+  and an author/topics/video sidebar.
+- `articles.html` — Articles category page: breadcrumb header, language
+  filter pills (All / Kannada / English), a full article archive feed,
+  and the shared sidebar. Cross-linked with the homepage nav/footer.
 
 ## Stack
 
