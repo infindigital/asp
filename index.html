@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdussalam Puthige — Editorial &amp; Journalism Portal</title>
+  <meta name="description" content="Journalism, essays and translations by Abdussalam Puthige, Editor-in-Chief of Varthabharathi — a Kannada daily from coastal Karnataka.">
+
+  <script src="https://cdn.tailwindcss.com/3.4.16?plugins=forms,container-queries"></script>
+  <script>
+    /** @type {import('tailwindcss').Config} */
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#A6331B',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#C84B31',
+            'secondary': '#8C4D3F',
+            'tertiary': '#00647D',
+            'on-tertiary': '#FFFFFF',
+            'background': '#FFF8F6',
+            'surface': '#FFF8F6',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#FFF0EE',
+            'surface-container': '#FFE9E5',
+            'on-surface': '#251916',
+            'on-surface-variant': '#58413C',
+            'outline': '#8C716B',
+            'outline-variant': '#E0BFB9',
+            'inverse-on-surface': '#FFEDE9',
+          },
+          borderRadius: {
+            'sm': '4px', 'DEFAULT': '8px', 'md': '12px', 'lg': '16px', 'xl': '24px', 'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px',
+            'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Faustina"', '"Noto Sans Kannada"', 'serif'],
+            'headline': ['"Faustina"', '"Noto Sans Kannada"', 'serif'],
+            'title': ['"Poppins"', '"Noto Sans Kannada"', 'sans-serif'],
+            'body': ['"Poppins"', '"Noto Sans Kannada"', 'sans-serif'],
+            'label': ['"Poppins"', '"Noto Sans Kannada"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+          transitionDuration: { 'state': '120ms', 'enter': '220ms' },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,600;0,700;1,600&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle; -webkit-font-smoothing: antialiased;
+    }
+    html { scroll-behavior: smooth; }
+    /* Graceful fallback: broken/placeholder images degrade to a themed tint instead of a broken icon. */
+    img { background-color: #F5DDD9; }
+    img.img-broken { object-fit: cover; }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Masthead & Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex flex-col shrink-0 group">
+          <span class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state">Abdussalam Puthige</span>
+          <span class="font-label text-label-md text-on-surface-variant">Journalism · Essays · Translations</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xs">
+          <a href="#top" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary transition-colors duration-state"><span class="font-label text-label-lg">Home</span></a>
+          <a href="#articles" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-state"><span class="font-label text-label-lg">Articles</span></a>
+          <a href="#qa" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-state"><span class="font-label text-label-lg">Q &amp; A</span></a>
+          <a href="#quran-kannada" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-state"><span class="font-label text-label-lg">Quran in Kannada</span></a>
+          <a href="#video" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-state"><span class="font-label text-label-lg">Video</span></a>
+          <a href="#about" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-state"><span class="font-label text-label-lg">About</span></a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="hidden sm:flex items-center p-gutter-xs rounded-full bg-surface-container-low border border-outline-variant" role="group" aria-label="Language filter">
+            <button type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface transition-colors duration-state cursor-pointer"><span class="font-label text-label-md">EN / ಕನ್ನಡ</span></button>
+          </div>
+          <button type="button" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <button type="button" aria-label="Search articles" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile nav drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" hidden class="lg:hidden border-t border-outline-variant bg-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-page-margin py-gutter-sm flex flex-col">
+          <a href="#top" class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">Home</a>
+          <a href="#articles" class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">Articles</a>
+          <a href="#qa" class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">Q &amp; A</a>
+          <a href="#quran-kannada" class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">Quran in Kannada</a>
+          <a href="#video" class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">Video</a>
+          <a href="#about" class="py-gutter-sm font-label text-label-lg text-on-surface hover:text-primary">About</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- Hero -->
+      <section aria-label="Featured story and digest" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <article class="lg:col-span-8 relative rounded-xl overflow-hidden border border-outline-variant min-h-96 flex flex-col justify-end group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGgx9RAr_Jj5jcMDbUHIbFKOMWDlpjemaiTvAX-NqfGZ3cz0Y5ahHvZ4L9fjQACwDEUJ5B08RVji5_VCGWb8ZRhn81QcoK6BwDpsok01KmG-YqVH1RoXTS-ruQc51_h5kWxPWQRzEiTMC7Z3vw3ASESx4PLtWxgiHZQAwy9CB9Z0Hs9uFEmvRw4Zd_vU0lW3LEzzrJxBTWrmnoswsGcJzgj3FhnGsyoDvsAf9gG1pOzunDIKbG7TZ8QA" alt="Abdussalam Puthige seated in a sunlit editorial library" class="absolute inset-0 w-full h-full object-cover transition-transform duration-enter group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/85 to-on-surface/40"></div>
+          <div class="relative z-10 p-gutter-xl flex flex-col gap-gutter-md max-w-2xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary"><span class="font-label text-label-md">Featured Interview</span></span>
+              <span class="font-label text-label-md text-inverse-on-surface tabular-nums">6 min read</span>
+            </div>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance">The Muslim Kannadiga — An Interview of Abdussalam Puthige</h1>
+            <p class="font-body text-body-md text-inverse-on-surface text-pretty">Reflections on building independent Kannada journalism, civic dialogue in coastal Karnataka, and bridging communities through the written word.</p>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8tTW_EgeSMKPLQv9tBEmvLnOFnuEOxreyCrywEn_SsFMptS6VsTIlorehC9dwR2I1QZMJnPJSNtR6qgEAZW_VgHMcTwr1g8RRyepQ90ao8CMFBUragQ4hEgvUUwhpUpQpXLmS7I-JksSLV4ZqLDFG6Bm4B6kxo_Q3HI99m9WAzmgT7X8S5DcO1fmLFDdm4_PurhDMkZBlzDm7kWk6TM8I6eaQOxcNGOdbhoBhYzsVRrOcQ3ICv8sC" alt="Abdussalam Puthige" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+                <span class="font-label text-label-md text-inverse-on-surface">Abdussalam Puthige</span>
+                <span class="text-outline" aria-hidden="true">·</span>
+                <span class="font-label text-label-md text-inverse-on-surface tabular-nums">March 30, 2024</span>
+              </div>
+              <a href="#articles" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state"><span class="font-label text-label-lg">Read Interview</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Digest Sidebar -->
+        <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col justify-between">
+          <div class="flex flex-col gap-gutter-md h-full">
+            <div role="tablist" aria-label="Editorial digest" class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-container-low border border-outline-variant">
+              <button role="tab" id="tab-popular" aria-selected="true" aria-controls="panel-popular" tabindex="0" class="py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary transition-colors duration-state cursor-pointer"><span class="font-label text-label-lg">Popular</span></button>
+              <button role="tab" id="tab-recent" aria-selected="false" aria-controls="panel-recent" tabindex="-1" class="py-gutter-sm px-gutter-md rounded-full text-on-surface-variant hover:text-on-surface transition-colors duration-state cursor-pointer"><span class="font-label text-label-lg">Recent</span></button>
+            </div>
+
+            <div role="tabpanel" id="panel-popular" aria-labelledby="tab-popular" tabindex="0" class="flex flex-col divide-y divide-outline-variant">
+              <a href="#articles" class="py-gutter-md first:pt-0 flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8tTW_EgeSMKPLQv9tBEmvLnOFnuEOxreyCrywEn_SsFMptS6VsTIlorehC9dwR2I1QZMJnPJSNtR6qgEAZW_VgHMcTwr1g8RRyepQ90ao8CMFBUragQ4hEgvUUwhpUpQpXLmS7I-JksSLV4ZqLDFG6Bm4B6kxo_Q3HI99m9WAzmgT7X8S5DcO1fmLFDdm4_PurhDMkZBlzDm7kWk6TM8I6eaQOxcNGOdbhoBhYzsVRrOcQ3ICv8sC" alt="Abdussalam Puthige interview" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">The Muslim Kannadiga — An Interview of Abdussalam Puthige</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 30, 2024</span></div>
+              </a>
+              <a href="#articles" class="py-gutter-md flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoAMY8KCwT2HZB3tLneRAUODnmo1uG0ixRGzf-E8RSQMdzs8OI7cS48uncvjuJFtQ2chRzNNyKaCLEZwlEJDl-ZKEbRnxpWZugsl2xcRRnc705xwWtpGwdsQSDpDoukWcTyGfvrjqcBMc08aCXvzz2OnTHYRlreYboamVGoT5UoiMD3_ITAeMpeQejIBzfCYfsNODaParBCkvGgJP3fnbofPId0mVk2n1DqPQBdpQis78tIEv1FIdj" alt="Kannada media commentary" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಮಾಧ್ಯಮಗಳ ಕೃಪೆಯಿಂದ ಪುರೋಹಿತರು ಹಾಗೂ ಪುಢಾರಿಗಳು ಸಮುದಾಯದ ವಕ್ತಾರರಾಗಿರುವ ದುರಂತ</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+              <a href="#articles" class="py-gutter-md flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1U_0va-TKlu6HBn-S1MSOmKxwMi93SBYMPG_pcj7bBneSl4PpDpf64bQ0n8wovrTc_aYFovzMQ24327XTdMLJB0bDODrQisEHzCPyWw0pYKZPJalt2wGrA3gGN6fkodxApyxfpCMjv9qVpzsMJzsd0VxzsHDQB3_Kyz_ikhaoZ2iWjB42E0TJSIG-OtN0dyAtKv6NdpV3fGJU-1-JLFZcZc2dWWF48jxsBxT-3UI2bW6oGttla0R2uQ" alt="Quranic commentary" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಪ್ರವಾದಿ ಪತ್ನಿ ಆಯಿಷಾ ಪ್ರಬುದ್ಧ ನಾಯಕಿಯಾಗಿದ್ದರು – ಬಾಲಿಕಾ ವಧುವಾಗಿರಲಿಲ್ಲ</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+              <a href="#articles" class="py-gutter-md last:pb-0 flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWIgromxereULeT_kSdKbfTj8PdE2ZucIIZVAz83nLv--4k_aWSev29j9OXaU-Ji1j6X2cVOZ4aCP7A8-hjL9nXpRPlgSspDmsK4iiADI_Zj6qfIIDDBZGP_4PCy_rpQ7zap-xzXtEkZB5QRMFhpCl6KQVaQlghpjkQjAoRC5eGIBbwp6_F0_Ifb9LP5J3Hmx7LREhgcNsWgMCG__v_7JAoVJhoRlfONru91Uf6zYG_Gb5F3lkonujNg" alt="Historical reflections" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಪ್ರವಾದಿವರ್ಯರ ವಿವಾಹಗಳು ಮತ್ತು ಬುಡರಹಿತ ವಿವಾದಗಳು</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+            </div>
+
+            <div role="tabpanel" id="panel-recent" aria-labelledby="tab-recent" tabindex="0" hidden class="flex flex-col divide-y divide-outline-variant">
+              <a href="#latest" class="py-gutter-md first:pt-0 flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrArHU8CfrKperU9xlIapkrSUWDCjXsByxsfIAQTU0pWVVaf46UBAOWVUQUAcPkHdVbmEddjaL27uW7twLToIKzl50d4sHQr-R_nGO7GqZ3LsqfioEU-KyzoP5VtEbZ6XQkw6er1xZfjIoEXi4zEfcbFMooF_SqjWaof5_fo3MYnUM0W6jMStofb6B9Aeh6ZIYQlXCfiylbR-MdYnJYqzDPQiwvkjBnwehRWyh4SMhs-oRH81XOIKmSk" alt="Civic governance essay" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಕೊಳ್ಳೆಹೊರೆದಿಂದ ಕಿತ್ತುಕೊಳ್ಳುವ ತನಕ ಪ್ರಭುತ್ವ ನಮ್ಮದಾಗದು</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 19, 2025</span></div>
+              </a>
+              <a href="#latest" class="py-gutter-md flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2Z2ygW2ZJp6wVOujLFRulbqE_aY9nIY8xqbp6HNkrRWOc5u_Kz7h81HLYrDiVcj5Qev2VBClEc-dFrz2mjhIayEih7g62am9mh2KZdw9h6hB0j1Eq1sew1coD81J73r0wolbzEZ_d3xI0Q5LVnEVzf2E7d43epIYYnSzPvQhj62_iJo4dxkEF1WAWx9f1AfAMuH58WsWWzufsyaedJFD8FGZ2U1nfCBEvbrjcbJaVG7K-_aqFkHc" alt="Global hunger index commentary" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಜಾಗತಿಕ ಹಸಿವು ಸೂಚ್ಯಂಕ ಮತ್ತು ಆರ್ಥಿಕ ಅಸಮಾನತೆಯ ಸವಾಲುಗಳು</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 19, 2025</span></div>
+              </a>
+              <a href="#qa" class="py-gutter-md flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0brJPvo7fjO1dH0BjqZVUTghIz2ofB32nS0rynFSja4qqV-sMBf6oh785rFBgI4vx8-z_HS_dcdSAIVfmdGf0HnipMgH-OdHuO_5AfozZyTK6x2lWiE0KqPcNl5ZsMnzBtLLu2i4A4i6sMLK35GVvClXg7d9wNnEl-NsTK0e-jmZWM1cknfulhTBIVwGSxIvvjZ3e-qy-MPxJonslGBqfoHIT756d7rA2DiyDtVLsujPuYgPYQmvsA" alt="Q&amp;A on Quranic translations" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">Some Questions Answered by Abdussalam Puthige</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+              <a href="#qa" class="py-gutter-md last:pb-0 flex items-start gap-gutter-md group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrArHU8CfrKperU9xlIapkrSUWDCjXsByxsfIAQTU0pWVVaf46UBAOWVUQUAcPkHdVbmEddjaL27uW7twLToIKzl50d4sHQr-R_nGO7GqZ3LsqfioEU-KyzoP5VtEbZ6XQkw6er1xZfjIoEXi4zEfcbFMooF_SqjWaof5_fo3MYnUM0W6jMStofb6B9Aeh6ZIYQlXCfiylbR-MdYnJYqzDPQiwvkjBnwehRWyh4SMhs-oRH81XOIKmSk" alt="10 Crucial Questions on Islam" class="w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">10 Crucial Questions on Islam</h3><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Body + Right Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <div class="lg:col-span-8 flex flex-col gap-section">
+
+          <!-- Articles -->
+          <section id="articles" class="flex flex-col gap-gutter-lg scroll-mt-24">
+            <div class="flex items-baseline justify-between border-b border-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Articles</h2>
+              </div>
+              <a href="#latest" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-container transition-colors duration-state"><span class="font-label text-label-lg">View All</span><span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+              <!-- Kannada -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-sm text-on-surface">Kannada · ಕನ್ನಡ</h3>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">5 Essays</span>
+                </div>
+                <a href="#latest" class="group bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hover:border-primary transition-colors duration-enter">
+                  <div class="relative aspect-video overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoAMY8KCwT2HZB3tLneRAUODnmo1uG0ixRGzf-E8RSQMdzs8OI7cS48uncvjuJFtQ2chRzNNyKaCLEZwlEJDl-ZKEbRnxpWZugsl2xcRRnc705xwWtpGwdsQSDpDoukWcTyGfvrjqcBMc08aCXvzz2OnTHYRlreYboamVGoT5UoiMD3_ITAeMpeQejIBzfCYfsNODaParBCkvGgJP3fnbofPId0mVk2n1DqPQBdpQis78tIEv1FIdj" alt="Kannada journalism and newspapers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter">
+                    <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">Articles</span>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">Abdussalam Puthige · March 29, 2024</span>
+                    <h4 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">ಮಾಧ್ಯಮಗಳ ಕೃಪೆಯಿಂದ ಪುರೋಹಿತರು ಹಾಗೂ ಪುಢಾರಿಗಳು ಸಮುದಾಯದ ಅಧಿಕೃತ ವಕ್ತಾರರೆನಿಸಿಕೊಂಡಿರುವುದು ದುರಂತ.</h4>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">ಅಬ್ದುಸ್ಸಲಾಂ ಪುತ್ತಿಗೆ ಪ್ರಧಾನ ಸಂಪಾದಕರು, ವಾರ್ತಾಭಾರತಿ ಇಸ್ಲಾಮ್ ಧರ್ಮದಲ್ಲಿ ಹಾಗೂ ಮುಸ್ಲಿಂ ಸಮುದಾಯದಲ್ಲಿ ಉದಾರವಾದದ ಒಂದು ದೀರ್ಘ ಹಾಗೂ ಶ್ರೀಮಂತ ಪರಂಪರೆ ಇದೆ.</p>
+                  </div>
+                </a>
+                <div class="flex flex-col divide-y divide-outline-variant bg-surface-container-lowest border border-outline-variant rounded-lg px-gutter-lg">
+                  <a href="#latest" class="py-gutter-md flex items-center gap-gutter-md group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1U_0va-TKlu6HBn-S1MSOmKxwMi93SBYMPG_pcj7bBneSl4PpDpf64bQ0n8wovrTc_aYFovzMQ24327XTdMLJB0bDODrQisEHzCPyWw0pYKZPJalt2wGrA3gGN6fkodxApyxfpCMjv9qVpzsMJzsd0VxzsHDQB3_Kyz_ikhaoZ2iWjB42E0TJSIG-OtN0dyAtKv6NdpV3fGJU-1-JLFZcZc2dWWF48jxsBxT-3UI2bW6oGttla0R2uQ" alt="Article thumbnail" class="w-14 h-14 rounded-md object-cover shrink-0 border border-outline-variant">
+                    <div class="flex flex-col gap-gutter-xs"><h4 class="font-body text-body-md text-on-surface group-hover:text-primary transition-colors duration-state">ಪ್ರವಾದಿ ಪತ್ನಿ ಆಯಿಷಾ ಪ್ರಬುದ್ಧ ನಾಯಕಿಯಾಗಿದ್ದರು – ಬಾಲಿಕಾ ವಧುವಾಗಿರಲಿಲ್ಲ</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+                  </a>
+                  <a href="#latest" class="py-gutter-md flex items-center gap-gutter-md group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWIgromxereULeT_kSdKbfTj8PdE2ZucIIZVAz83nLv--4k_aWSev29j9OXaU-Ji1j6X2cVOZ4aCP7A8-hjL9nXpRPlgSspDmsK4iiADI_Zj6qfIIDDBZGP_4PCy_rpQ7zap-xzXtEkZB5QRMFhpCl6KQVaQlghpjkQjAoRC5eGIBbwp6_F0_Ifb9LP5J3Hmx7LREhgcNsWgMCG__v_7JAoVJhoRlfONru91Uf6zYG_Gb5F3lkonujNg" alt="Article thumbnail" class="w-14 h-14 rounded-md object-cover shrink-0 border border-outline-variant">
+                    <div class="flex flex-col gap-gutter-xs"><h4 class="font-body text-body-md text-on-surface group-hover:text-primary transition-colors duration-state">ಪ್ರವಾದಿವರ್ಯರ ವಿವಾಹಗಳು ಮತ್ತು ಬುಡರಹಿತ ವಿವಾದಗಳು</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- English -->
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-headline text-headline-sm text-on-surface">English</h3>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">7 Essays</span>
+                </div>
+                <a href="#qa" class="group bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hover:border-primary transition-colors duration-enter">
+                  <div class="relative aspect-video overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2Z2ygW2ZJp6wVOujLFRulbqE_aY9nIY8xqbp6HNkrRWOc5u_Kz7h81HLYrDiVcj5Qev2VBClEc-dFrz2mjhIayEih7g62am9mh2KZdw9h6hB0j1Eq1sew1coD81J73r0wolbzEZ_d3xI0Q5LVnEVzf2E7d43epIYYnSzPvQhj62_iJo4dxkEF1WAWx9f1AfAMuH58WsWWzufsyaedJFD8FGZ2U1nfCBEvbrjcbJaVG7K-_aqFkHc" alt="Fountain pen and newspapers on desk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter">
+                    <span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-md">Commentary</span>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">Abdussalam Puthige · March 29, 2024</span>
+                    <h4 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">Some Questions Answered by Abdussalam Puthige</h4>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">1. What are the greatest differences you see in various Quranic translations? Here is a brief example of how each translation approaches nuance and context.</p>
+                  </div>
+                </a>
+                <div class="flex flex-col divide-y divide-outline-variant bg-surface-container-lowest border border-outline-variant rounded-lg px-gutter-lg">
+                  <a href="#latest" class="py-gutter-md flex items-center gap-gutter-md group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrArHU8CfrKperU9xlIapkrSUWDCjXsByxsfIAQTU0pWVVaf46UBAOWVUQUAcPkHdVbmEddjaL27uW7twLToIKzl50d4sHQr-R_nGO7GqZ3LsqfioEU-KyzoP5VtEbZ6XQkw6er1xZfjIoEXi4zEfcbFMooF_SqjWaof5_fo3MYnUM0W6jMStofb6B9Aeh6ZIYQlXCfiylbR-MdYnJYqzDPQiwvkjBnwehRWyh4SMhs-oRH81XOIKmSk" alt="Court and civic life" class="w-14 h-14 rounded-md object-cover shrink-0 border border-outline-variant">
+                    <div class="flex flex-col gap-gutter-xs"><h4 class="font-body text-body-md text-on-surface group-hover:text-primary transition-colors duration-state">ನ್ಯಾಯಾಲಯವೇ 'ಗೇ' ರಕ್ಷಣೆಗಿಳಿದರೆ ಹೇಗೆ?</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+                  </a>
+                  <a href="#qa" class="py-gutter-md flex items-center gap-gutter-md group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0brJPvo7fjO1dH0BjqZVUTghIz2ofB32nS0rynFSja4qqV-sMBf6oh785rFBgI4vx8-z_HS_dcdSAIVfmdGf0HnipMgH-OdHuO_5AfozZyTK6x2lWiE0KqPcNl5ZsMnzBtLLu2i4A4i6sMLK35GVvClXg7d9wNnEl-NsTK0e-jmZWM1cknfulhTBIVwGSxIvvjZ3e-qy-MPxJonslGBqfoHIT756d7rA2DiyDtVLsujPuYgPYQmvsA" alt="Scholarly Q&amp;A" class="w-14 h-14 rounded-md object-cover shrink-0 border border-outline-variant">
+                    <div class="flex flex-col gap-gutter-xs"><h4 class="font-body text-body-md text-on-surface group-hover:text-primary transition-colors duration-state">If men will have multiple wives in Paradise, what is there for women?</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Q&A -->
+          <section id="qa" class="bg-surface-container-low border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg scroll-mt-24">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">forum</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Question and Answer</h2>
+              </div>
+              <span class="font-label text-label-md text-on-surface-variant">Reader Dialogue</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-stretch">
+              <article class="md:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-md text-primary">Featured Series</span>
+                    <span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-on-surface text-balance">10 Crucial Questions on Islam</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">Answered by Abdussalam Puthige: 1. Why don't Muslims donate their eyes or other organs? Clarifying ethical jurisprudence, compassion, and modern medical consensus.</p>
+                </div>
+                <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-on-surface-variant">10 Questions · 8 min read</span>
+                  <a href="#qa" class="inline-flex items-center gap-gutter-xs text-primary hover:text-primary-container transition-colors duration-state shrink-0"><span class="font-label text-label-lg whitespace-nowrap">Read Answers</span><span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span></a>
+                </footer>
+              </article>
+              <div class="md:col-span-5 flex flex-col justify-between divide-y divide-outline-variant bg-surface-container-lowest border border-outline-variant rounded-lg px-gutter-lg">
+                <a href="#qa" class="py-gutter-md flex flex-col gap-gutter-xs group">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">Q.01</span>
+                  <h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">If men will have multiple wives in Paradise, what is there for women?</h4>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span>
+                </a>
+                <a href="#qa" class="py-gutter-md flex flex-col gap-gutter-xs group">
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">Q.02</span>
+                  <h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">What are the greatest differences in various Quranic translations?</h4>
+                  <span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Quran in Kannada -->
+          <section id="quran-kannada" class="flex flex-col gap-gutter-lg scroll-mt-24">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Quran in Kannada</h2>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Previous translation volume" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary transition-colors duration-state cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span></button>
+                <button type="button" aria-label="Next translation volume" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary transition-colors duration-state cursor-pointer"><span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <a href="#quran-kannada" class="relative rounded-xl overflow-hidden border border-outline-variant min-h-64 flex flex-col justify-end group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1U_0va-TKlu6HBn-S1MSOmKxwMi93SBYMPG_pcj7bBneSl4PpDpf64bQ0n8wovrTc_aYFovzMQ24327XTdMLJB0bDODrQisEHzCPyWw0pYKZPJalt2wGrA3gGN6fkodxApyxfpCMjv9qVpzsMJzsd0VxzsHDQB3_Kyz_ikhaoZ2iWjB42E0TJSIG-OtN0dyAtKv6NdpV3fGJU-1-JLFZcZc2dWWF48jxsBxT-3UI2bW6oGttla0R2uQ" alt="Islamic geometric arabesque manuscript art" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/60 to-transparent opacity-90"></div>
+                <div class="relative z-10 p-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-md">Kannada Translation</span>
+                  <h3 class="font-headline text-headline-sm text-on-primary text-balance">ಪವಿತ್ರ ಕುರ್ ಆನ್ ಧೋರಣೆ: ಶಾಂತಿಗಾಗಿ ಸಂಘರ್ಷ, ನ್ಯಾಯಕ್ಕಾಗಿ ಹೋರಾಟ</h3>
+                  <span class="font-label text-label-md text-inverse-on-surface tabular-nums">Abdussalam Puthige · March 29, 2024</span>
+                </div>
+              </a>
+              <a href="#quran-kannada" class="relative rounded-xl overflow-hidden border border-outline-variant min-h-64 flex flex-col justify-end group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWIgromxereULeT_kSdKbfTj8PdE2ZucIIZVAz83nLv--4k_aWSev29j9OXaU-Ji1j6X2cVOZ4aCP7A8-hjL9nXpRPlgSspDmsK4iiADI_Zj6qfIIDDBZGP_4PCy_rpQ7zap-xzXtEkZB5QRMFhpCl6KQVaQlghpjkQjAoRC5eGIBbwp6_F0_Ifb9LP5J3Hmx7LREhgcNsWgMCG__v_7JAoVJhoRlfONru91Uf6zYG_Gb5F3lkonujNg" alt="Illuminated antique manuscript" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/60 to-transparent opacity-90"></div>
+                <div class="relative z-10 p-gutter-lg flex flex-col gap-gutter-sm">
+                  <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">Commentary</span>
+                  <h3 class="font-headline text-headline-sm text-on-primary text-balance">ಕನ್ನಡದಲ್ಲಿ ಕುರ್ ಆನ್: ಪ್ರವಾದಿವರ್ಯರ ವಿವಾಹಗಳು ಮತ್ತು ಬುಡರಹಿತ ವಿವಾದಗಳು</h3>
+                  <span class="font-label text-label-md text-inverse-on-surface tabular-nums">Abdussalam Puthige · March 29, 2024</span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- Latest Posts -->
+          <section id="latest" class="flex flex-col gap-gutter-lg scroll-mt-24">
+            <div class="flex items-baseline justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Latest Posts</h2>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums">Showing <span id="visible-count">4</span> of 5</span>
+            </div>
+            <div id="latest-posts-list" class="flex flex-col gap-gutter-md">
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrArHU8CfrKperU9xlIapkrSUWDCjXsByxsfIAQTU0pWVVaf46UBAOWVUQUAcPkHdVbmEddjaL27uW7twLToIKzl50d4sHQr-R_nGO7GqZ3LsqfioEU-KyzoP5VtEbZ6XQkw6er1xZfjIoEXi4zEfcbFMooF_SqjWaof5_fo3MYnUM0W6jMStofb6B9Aeh6ZIYQlXCfiylbR-MdYnJYqzDPQiwvkjBnwehRWyh4SMhs-oRH81XOIKmSk" alt="Coastal Karnataka civic architecture" class="w-full sm:w-48 h-36 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col justify-between gap-gutter-sm flex-1">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-primary">Editorial</span><span class="text-outline" aria-hidden="true">·</span><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 19, 2025</span></div>
+                    <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">ಕೊಳ್ಳೆಹೊರೆದಿಂದ ಕಿತ್ತುಕೊಳ್ಳುವ ತನಕ ಪ್ರಭುತ್ವ ನಮ್ಮದಾಗದು</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">ಭಾಗ-3: ಬಡವರು ಮತ್ತು ಶ್ರೀಮಂತರು ಎಂಬ ಅತಿ ಸರಳೀಕೃತ ನಿರೂಪಣೆಯನ್ನು ಬದಿಗಿಟ್ಟು, ಸಮಾಜದ ಆರ್ಥಿಕ ಸಮತೋಲನದ ಕುರಿತು ಗಂಭೀರ ಚಿಂತನೆ.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Kannada · 5 min read</span><span class="material-symbols-outlined text-title-md text-on-surface-variant group-hover:text-primary transition-colors duration-state" aria-hidden="true">share</span></div>
+                </div>
+              </article>
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoAMY8KCwT2HZB3tLneRAUODnmo1uG0ixRGzf-E8RSQMdzs8OI7cS48uncvjuJFtQ2chRzNNyKaCLEZwlEJDl-ZKEbRnxpWZugsl2xcRRnc705xwWtpGwdsQSDpDoukWcTyGfvrjqcBMc08aCXvzz2OnTHYRlreYboamVGoT5UoiMD3_ITAeMpeQejIBzfCYfsNODaParBCkvGgJP3fnbofPId0mVk2n1DqPQBdpQis78tIEv1FIdj" alt="Printed newspapers in newsroom" class="w-full sm:w-48 h-36 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col justify-between gap-gutter-sm flex-1">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-primary">Economy</span><span class="text-outline" aria-hidden="true">·</span><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 19, 2025</span></div>
+                    <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">ಜಾಗತಿಕ ಹಸಿವು ಸೂಚ್ಯಂಕ ಮತ್ತು ಆರ್ಥಿಕ ನೀತಿಗಳ ವಿಮರ್ಶೆ</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">2022ರ ಗ್ಲೋಬಲ್ ಮಲ್ಟಿ ಡೈಮೆನ್ಷನಲ್ ಪಾವರ್ಟಿ ಇಂಡೆಕ್ಸ್ ಪ್ರಕಾರ ಜಾಗತಿಕ ಬಡತನದ ಅಂಕಿಅಂಶಗಳು ಮತ್ತು ನೀತಿ ನಿರೂಪಕರ ಹೊಣೆಗಾರಿಕೆ.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Kannada · 4 min read</span><span class="material-symbols-outlined text-title-md text-on-surface-variant group-hover:text-primary transition-colors duration-state" aria-hidden="true">share</span></div>
+                </div>
+              </article>
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA2Z2ygW2ZJp6wVOujLFRulbqE_aY9nIY8xqbp6HNkrRWOc5u_Kz7h81HLYrDiVcj5Qev2VBClEc-dFrz2mjhIayEih7g62am9mh2KZdw9h6hB0j1Eq1sew1coD81J73r0wolbzEZ_d3xI0Q5LVnEVzf2E7d43epIYYnSzPvQhj62_iJo4dxkEF1WAWx9f1AfAMuH58WsWWzufsyaedJFD8FGZ2U1nfCBEvbrjcbJaVG7K-_aqFkHc" alt="Editorial desk and fountain pen" class="w-full sm:w-48 h-36 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col justify-between gap-gutter-sm flex-1">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-primary">Society</span><span class="text-outline" aria-hidden="true">·</span><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 18, 2025</span></div>
+                    <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">ಬಡತನವನ್ನು ಅಳೆಯುವ ಮಾನದಂಡಗಳು ಮತ್ತು ವಾಸ್ತವ ಸ್ಥಿತಿ</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">ಬಡತನವನ್ನು ಅಳೆಯಬೇಕಾದರೆ ನಮ್ಮ ಅಧಿಕಾರಿಗಳು ಬಡವರ ಧ್ವನಿಯನ್ನು ಮತ್ತು ಅವರ ದೈನಂದಿನ ಸವಾಲುಗಳನ್ನು ಹತ್ತಿರದಿಂದ ನೋಡಬೇಕಿದೆ.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Kannada · 6 min read</span><span class="material-symbols-outlined text-title-md text-on-surface-variant group-hover:text-primary transition-colors duration-state" aria-hidden="true">share</span></div>
+                </div>
+              </article>
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0brJPvo7fjO1dH0BjqZVUTghIz2ofB32nS0rynFSja4qqV-sMBf6oh785rFBgI4vx8-z_HS_dcdSAIVfmdGf0HnipMgH-OdHuO_5AfozZyTK6x2lWiE0KqPcNl5ZsMnzBtLLu2i4A4i6sMLK35GVvClXg7d9wNnEl-NsTK0e-jmZWM1cknfulhTBIVwGSxIvvjZ3e-qy-MPxJonslGBqfoHIT756d7rA2DiyDtVLsujPuYgPYQmvsA" alt="Historical lecture and commentary" class="w-full sm:w-48 h-36 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col justify-between gap-gutter-sm flex-1">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-primary">History</span><span class="text-outline" aria-hidden="true">·</span><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 18, 2025</span></div>
+                    <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">ದ್ವೇಷ ಭಕ್ತ ಗೆದ್ದಲುಗಳು ಸೃಷ್ಟಿಸಿದ ರೆಜಿಮೆಂಟಾಯಣ</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">ನಮ್ಮ ಗೌರವಾನ್ವಿತ ಹಿರಿಯ ಯೋಧರು ಈ ಪತ್ರ ಬರೆದು ಇದೀಗ ಸುಮಾರು ಐದು ವರ್ಷಗಳಾದವು; ಇಂದಿಗೂ ಅದರ ಸಂದೇಶ ಪ್ರಸ್ತುತವಾಗಿದೆ.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">Kannada · 5 min read</span><span class="material-symbols-outlined text-title-md text-on-surface-variant group-hover:text-primary transition-colors duration-state" aria-hidden="true">share</span></div>
+                </div>
+              </article>
+              <article data-extra-post class="hidden bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrArHU8CfrKperU9xlIapkrSUWDCjXsByxsfIAQTU0pWVVaf46UBAOWVUQUAcPkHdVbmEddjaL27uW7twLToIKzl50d4sHQr-R_nGO7GqZ3LsqfioEU-KyzoP5VtEbZ6XQkw6er1xZfjIoEXi4zEfcbFMooF_SqjWaof5_fo3MYnUM0W6jMStofb6B9Aeh6ZIYQlXCfiylbR-MdYnJYqzDPQiwvkjBnwehRWyh4SMhs-oRH81XOIKmSk" alt="Coastal Karnataka journalism" class="w-full sm:w-48 h-36 rounded-md object-cover shrink-0 border border-outline-variant">
+                <div class="flex flex-col justify-between gap-gutter-sm flex-1">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-primary">English</span><span class="text-outline" aria-hidden="true">·</span><span class="font-label text-label-md text-on-surface-variant tabular-nums">November 12, 2025</span></div>
+                    <h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state">Why Regional Journalism Matters More Than Ever</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant text-pretty">How local-language dailies sustain democratic accountability across Karnataka's coastal and rural districts.</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-gutter-xs"><span class="font-label text-label-md text-on-surface-variant">English · 7 min read</span><span class="material-symbols-outlined text-title-md text-on-surface-variant group-hover:text-primary transition-colors duration-state" aria-hidden="true">share</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="flex justify-center pt-gutter-sm">
+              <button id="load-more-btn" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state cursor-pointer"><span class="font-label text-label-lg">Load More Articles</span></button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-xl">
+          <section id="about" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md scroll-mt-24">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8tTW_EgeSMKPLQv9tBEmvLnOFnuEOxreyCrywEn_SsFMptS6VsTIlorehC9dwR2I1QZMJnPJSNtR6qgEAZW_VgHMcTwr1g8RRyepQ90ao8CMFBUragQ4hEgvUUwhpUpQpXLmS7I-JksSLV4ZqLDFG6Bm4B6kxo_Q3HI99m9WAzmgT7X8S5DcO1fmLFDdm4_PurhDMkZBlzDm7kWk6TM8I6eaQOxcNGOdbhoBhYzsVRrOcQ3ICv8sC" alt="Abdussalam Puthige portrait" class="w-24 h-24 rounded-full object-cover border-2 border-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface">Abdussalam Puthige</h2>
+              <span class="font-label text-label-md text-primary">Editor-in-Chief · Varthabharathi</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant text-pretty">Editor-in-Chief of Varthabharathi, a Kannada daily newspaper published from Mangalore, the coastal city of Karnataka. First issue hit the stands on 29 August 2003.</p>
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <a href="#about" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface hover:text-primary transition-colors duration-state"><span class="font-label text-label-md">Biography</span></a>
+              <a href="#qa" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface hover:text-primary transition-colors duration-state"><span class="font-label text-label-md">Contact</span></a>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface">Popular Posts</h3>
+              <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            </header>
+            <div class="flex flex-col divide-y divide-outline-variant">
+              <a href="#top" class="py-gutter-md first:pt-0 flex items-start gap-gutter-md group">
+                <span class="font-mono text-mono-sm text-primary tabular-nums pt-gutter-xs">01</span>
+                <div class="flex flex-col gap-gutter-xs"><h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">The Muslim Kannadiga — An Interview of Abdussalam Puthige</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 30, 2024</span></div>
+              </a>
+              <a href="#articles" class="py-gutter-md flex items-start gap-gutter-md group">
+                <span class="font-mono text-mono-sm text-primary tabular-nums pt-gutter-xs">02</span>
+                <div class="flex flex-col gap-gutter-xs"><h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಮಾಧ್ಯಮಗಳ ಕೃಪೆಯಿಂದ ಪುರೋಹಿತರು ಹಾಗೂ ಪುಢಾರಿಗಳು ಸಮುದಾಯದ ವಕ್ತಾರರಾಗಿರುವ ದುರಂತ</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+              <a href="#articles" class="py-gutter-md last:pb-0 flex items-start gap-gutter-md group">
+                <span class="font-mono text-mono-sm text-primary tabular-nums pt-gutter-xs">03</span>
+                <div class="flex flex-col gap-gutter-xs"><h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">ಪ್ರವಾದಿ ಪತ್ನಿ ಆಯಿಷಾ ಪ್ರಬುದ್ಧ ನಾಯಕಿಯಾಗಿದ್ದರು – ಬಾಲಿಕಾ ವಧುವಾಗಿರಲಿಲ್ಲ</h4><span class="font-label text-label-md text-on-surface-variant tabular-nums">March 29, 2024</span></div>
+              </a>
+            </div>
+          </section>
+
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface">Explore Topics</h3>
+            </header>
+            <ul class="flex flex-col divide-y divide-outline-variant">
+              <li><a href="#articles" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">Articles</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">7</span></span></a></li>
+              <li><a href="#articles" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">Blog</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">10</span></span></a></li>
+              <li><a href="#articles" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">English</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">7</span></span></a></li>
+              <li><a href="#articles" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">Kannada</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">5</span></span></a></li>
+              <li><a href="#qa" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">Q &amp; A</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">3</span></span></a></li>
+              <li><a href="#quran-kannada" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">Quran In Kannada</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">3</span></span></a></li>
+              <li><a href="#video" class="py-gutter-sm flex items-center justify-between group"><span class="flex items-center gap-gutter-xs text-on-surface group-hover:text-primary transition-colors duration-state"><span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">chevron_right</span><span class="font-label text-label-lg">Video</span></span><span class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-surface-container text-on-surface-variant tabular-nums"><span class="font-label text-label-md">1</span></span></a></li>
+            </ul>
+          </section>
+
+          <section id="video" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md scroll-mt-24">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface">Featured Video</h3>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">videocam</span>
+            </header>
+            <a href="#video" class="flex flex-col gap-gutter-sm group">
+              <div class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS0brJPvo7fjO1dH0BjqZVUTghIz2ofB32nS0rynFSja4qqV-sMBf6oh785rFBgI4vx8-z_HS_dcdSAIVfmdGf0HnipMgH-OdHuO_5AfozZyTK6x2lWiE0KqPcNl5ZsMnzBtLLu2i4A4i6sMLK35GVvClXg7d9wNnEl-NsTK0e-jmZWM1cknfulhTBIVwGSxIvvjZ3e-qy-MPxJonslGBqfoHIT756d7rA2DiyDtVLsujPuYgPYQmvsA" alt="Kannada lecture on the Prophet's view on life" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter">
+                <div class="absolute inset-0 bg-on-surface/30 flex items-center justify-center"><span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings:'FILL' 1;" aria-hidden="true">play_arrow</span></span></div>
+              </div>
+              <h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state">Kannada Lecture on the Prophet's View on Life</h4>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums">Abdussalam Puthige · March 29, 2024</span>
+            </a>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-md text-on-surface-variant">© 2026 Abdussalam Puthige · Editorial Archive</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#articles" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state">Articles</a>
+          <a href="#qa" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state">Q &amp; A</a>
+          <a href="#quran-kannada" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state">Quran in Kannada</a>
+        </div>
+        <a href="#top" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state"><span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_upward</span><span class="font-label text-label-lg">Back to Top</span></a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Popular / Recent tabs
+      var tabs = document.querySelectorAll('[role="tab"]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.setAttribute('tabindex', selected ? '0' : '-1');
+            t.classList.toggle('bg-primary', selected);
+            t.classList.toggle('text-on-primary', selected);
+            t.classList.toggle('text-on-surface-variant', !selected);
+          });
+          document.querySelectorAll('[role="tabpanel"]').forEach(function (panel) {
+            if (panel.id === targetId) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      // Mobile nav toggle
+      var navToggle = document.getElementById('nav-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (navToggle && mobileNav) {
+        navToggle.addEventListener('click', function () {
+          var open = mobileNav.hasAttribute('hidden');
+          if (open) { mobileNav.removeAttribute('hidden'); } else { mobileNav.setAttribute('hidden', ''); }
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.setAttribute('hidden', '');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Load more
+      var loadMoreBtn = document.getElementById('load-more-btn');
+      var visibleCountEl = document.getElementById('visible-count');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+          document.querySelectorAll('[data-extra-post]').forEach(function (el) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          });
+          if (visibleCountEl) visibleCountEl.textContent = '5';
+          loadMoreBtn.setAttribute('disabled', 'true');
+          loadMoreBtn.classList.add('opacity-60', 'cursor-not-allowed');
+          loadMoreBtn.querySelector('span').textContent = 'All Articles Loaded';
+        });
+      }
+
+      // Graceful image fallback: swap a broken image for a themed tint so the layout holds.
+      document.querySelectorAll('img').forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          img.classList.add('img-broken');
+          img.removeAttribute('src');
+        }, { once: true });
+      });
+    })();
+  </script>
+</body>
+</html>
