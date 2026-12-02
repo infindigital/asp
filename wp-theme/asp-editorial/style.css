@@ -1,0 +1,128 @@
+/*
+Theme Name: ASP Editorial
+Theme URI: https://github.com/infindigital/asp
+Author: Abdussalam Puthige
+Author URI: https://github.com/infindigital
+Description: Bilingual (English + Kannada) editorial and journalism theme for Abdussalam Puthige — Editor-in-Chief of Varthabharathi. Material-style palette, Faustina/Poppins/Noto Sans Kannada typography, featured interview hero, popular/recent digest, bilingual article grids, Q&A, Quran-in-Kannada, and a category archive with language filters.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: asp-editorial
+Tags: blog, news, two-columns, right-sidebar, custom-menu, featured-images, translation-ready, editorial
+*/
+
+/*
+ * Most styling is delivered by Tailwind (Play CDN) with an inline theme config
+ * in header.php. This file carries the required theme header plus a little CSS
+ * for the parts Tailwind utility classes do not reach: WordPress-generated
+ * menu markup, the content from the block/classic editor, and image fallbacks.
+ */
+
+:root {
+  --asp-primary: #A6331B;
+  --asp-on-primary: #FFFFFF;
+  --asp-primary-container: #C84B31;
+  --asp-surface: #FFF8F6;
+  --asp-surface-lowest: #FFFFFF;
+  --asp-surface-low: #FFF0EE;
+  --asp-surface-container: #FFE9E5;
+  --asp-on-surface: #251916;
+  --asp-on-surface-variant: #58413C;
+  --asp-outline-variant: #E0BFB9;
+}
+
+/* ---- WordPress-generated primary menu → pill nav ---- */
+.asp-primary-menu { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.asp-primary-menu li { margin: 0; }
+.asp-primary-menu a {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 9999px;
+  font-family: "Poppins", "Noto Sans Kannada", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--asp-on-surface-variant);
+  text-decoration: none;
+  transition: color .12s ease-out, background-color .12s ease-out;
+}
+.asp-primary-menu a:hover { color: var(--asp-primary); background-color: var(--asp-surface-low); }
+.asp-primary-menu .current-menu-item > a,
+.asp-primary-menu .current_page_item > a,
+.asp-primary-menu .current-menu-parent > a {
+  color: var(--asp-on-primary);
+  background-color: var(--asp-primary);
+}
+
+/* ---- Mobile menu ---- */
+.asp-mobile-menu { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.asp-mobile-menu a {
+  display: block; padding: 8px 0;
+  font-family: "Poppins", "Noto Sans Kannada", sans-serif;
+  font-size: 14px; font-weight: 500; color: var(--asp-on-surface); text-decoration: none;
+}
+.asp-mobile-menu a:hover { color: var(--asp-primary); }
+
+/* ---- Footer menu ---- */
+.asp-footer-menu { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.asp-footer-menu a {
+  font-family: "Poppins", "Noto Sans Kannada", sans-serif;
+  font-size: 12px; font-weight: 500; color: var(--asp-on-surface-variant); text-decoration: none;
+  transition: color .12s ease-out;
+}
+.asp-footer-menu a:hover { color: var(--asp-primary); }
+
+/* ---- Post / page body content (editor output) ---- */
+.asp-entry-content { font-family: "Poppins", "Noto Sans Kannada", sans-serif; color: var(--asp-on-surface); line-height: 1.7; }
+.asp-entry-content > * + * { margin-top: 1.1em; }
+.asp-entry-content h1, .asp-entry-content h2, .asp-entry-content h3, .asp-entry-content h4 {
+  font-family: "Faustina", "Noto Sans Kannada", serif; font-weight: 700; color: var(--asp-on-surface); line-height: 1.25;
+}
+.asp-entry-content h2 { font-size: 1.6rem; margin-top: 1.8em; }
+.asp-entry-content h3 { font-size: 1.3rem; margin-top: 1.5em; }
+.asp-entry-content a { color: var(--asp-primary); text-decoration: underline; text-underline-offset: 2px; }
+.asp-entry-content a:hover { color: var(--asp-primary-container); }
+.asp-entry-content blockquote {
+  border-left: 3px solid var(--asp-primary); padding-left: 1rem; margin-left: 0;
+  color: var(--asp-on-surface-variant); font-style: italic;
+}
+.asp-entry-content img { max-width: 100%; height: auto; border-radius: 12px; }
+.asp-entry-content ul, .asp-entry-content ol { padding-left: 1.4rem; }
+.asp-entry-content ul { list-style: disc; }
+.asp-entry-content ol { list-style: decimal; }
+.asp-entry-content code { font-family: "Source Code Pro", monospace; background: var(--asp-surface-container); padding: .1em .35em; border-radius: 4px; }
+.asp-entry-content pre { background: var(--asp-on-surface); color: var(--asp-surface); padding: 1rem; border-radius: 12px; overflow-x: auto; }
+.asp-entry-content pre code { background: none; padding: 0; color: inherit; }
+
+/* ---- Material symbols + misc ---- */
+.material-symbols-outlined {
+  display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+  box-sizing: content-box; overflow: hidden; white-space: nowrap;
+  direction: ltr; vertical-align: middle; -webkit-font-smoothing: antialiased;
+}
+html { scroll-behavior: smooth; }
+img { background-color: #F5DDD9; }
+img.img-broken { object-fit: cover; }
+
+/* Accessibility: visible focus + skip link */
+.asp-skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  background: var(--asp-primary); color: var(--asp-on-primary);
+  padding: 8px 16px; border-radius: 0 0 8px 0; font-family: "Poppins", sans-serif; font-size: 14px;
+}
+.asp-skip-link:focus { left: 0; }
+
+/* WordPress required alignment / caption helpers */
+.alignleft { float: left; margin: .3rem 1.2rem 1rem 0; }
+.alignright { float: right; margin: .3rem 0 1rem 1.2rem; }
+.aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.wp-caption { max-width: 100%; }
+.wp-caption-text { font-size: 13px; color: var(--asp-on-surface-variant); text-align: center; margin-top: .4rem; }
+.screen-reader-text {
+  border: 0; clip: rect(1px,1px,1px,1px); clip-path: inset(50%);
+  height: 1px; width: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; word-wrap: normal !important;
+}
+.sticky, .gallery-caption, .bypostauthor { /* required class hooks */ }

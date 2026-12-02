@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"layout": {
+			"contentSize": "800px",
+			"wideSize": "1120px"
+		},
+		"color": {
+			"custom": true,
+			"customGradient": true,
+			"palette": [
+				{ "slug": "primary", "color": "#A6331B", "name": "Primary" },
+				{ "slug": "primary-container", "color": "#C84B31", "name": "Primary Container" },
+				{ "slug": "tertiary", "color": "#00647D", "name": "Tertiary" },
+				{ "slug": "surface", "color": "#FFF8F6", "name": "Surface" },
+				{ "slug": "surface-container", "color": "#FFE9E5", "name": "Surface Container" },
+				{ "slug": "on-surface", "color": "#251916", "name": "On Surface" },
+				{ "slug": "on-surface-variant", "color": "#58413C", "name": "On Surface Variant" },
+				{ "slug": "outline-variant", "color": "#E0BFB9", "name": "Outline" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"fontFamilies": [
+				{ "fontFamily": "\"Faustina\", \"Noto Sans Kannada\", serif", "slug": "headline", "name": "Headline (Faustina)" },
+				{ "fontFamily": "\"Poppins\", \"Noto Sans Kannada\", sans-serif", "slug": "body", "name": "Body (Poppins)" },
+				{ "fontFamily": "\"Source Code Pro\", monospace", "slug": "mono", "name": "Mono" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "#FFF8F6",
+			"text": "#251916"
+		},
+		"typography": {
+			"fontFamily": "\"Poppins\", \"Noto Sans Kannada\", sans-serif"
+		}
+	}
+}

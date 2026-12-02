@@ -1,0 +1,100 @@
+# ASP Editorial — WordPress Theme
+
+A bilingual (English + Kannada) editorial / journalism theme for Abdussalam
+Puthige, Editor-in-Chief of *Varthabharathi*. It reproduces the magazine-style
+layout of the static site as a dynamic classic WordPress theme: a featured hero,
+a Popular/Recent digest, bilingual article columns, a Q&A section, a
+Quran-in-Kannada block, a Latest Posts feed, and a category archive with
+language filters.
+
+## Install
+
+1. Zip the `asp-editorial` folder (or use the provided `asp-editorial.zip`).
+2. In WordPress: **Appearance → Themes → Add New → Upload Theme**, choose the
+   zip, **Install**, then **Activate**.
+3. (CLI alternative) copy the `asp-editorial` folder into
+   `wp-content/themes/` and activate under Appearance → Themes.
+
+Requires WordPress 6.0+ and PHP 7.4+.
+
+## Recommended setup
+
+The theme works immediately (empty sections fall back to curated demo content),
+but to drive it with real content:
+
+### Categories (slugs matter)
+
+Create these **category slugs** — the homepage and sidebar query them by slug:
+
+| Slug | Used for |
+| --- | --- |
+| `english` | English article column on the homepage |
+| `kannada` | Kannada (ಕನ್ನಡ) article column |
+| `qa` | "Question and Answer" section |
+| `quran-in-kannada` | "Quran in Kannada" cards |
+| `video` | "Featured Video" sidebar card |
+| `articles` | Optional — target of the "View All" link |
+
+### Language detection
+
+A post is treated as **Kannada** if it's in the `kannada` category/tag, as
+**English** if in `english`, otherwise it's auto-detected from Kannada script
+in the title. This drives the language badge and the archive filter pills.
+
+### Menus
+
+- **Appearance → Menus**: create a menu and assign it to **Primary Menu**
+  (Home, Articles, Q & A, Quran in Kannada, Video, About) and optionally
+  **Footer Menu**. Without a menu, a sensible fallback is shown.
+
+### Front page
+
+- **Settings → Reading → Your homepage displays**: either "Your latest posts"
+  or a static **Home** page — both use the editorial `front-page.php` template.
+- Mark a post **Sticky** (Post → Visibility → Stick to the top) to pin it as
+  the hero; otherwise the newest post becomes the hero.
+
+### Featured images & author
+
+- Set a **Featured image** on each post (used for cards/hero). Posts without one
+  fall back to a themed placeholder.
+- The sidebar author card uses the **site title/tagline**, the **Custom Logo**
+  (Appearance → Customize → Site Identity) for the portrait, and two Customizer
+  options: *Author role* and *Author bio* (fall back to Varthabharathi defaults).
+
+## Notes & customization
+
+- **Styling** uses the Tailwind Play CDN with an inline design-token config in
+  `header.php`, plus `style.css` for menus, editor content and fallbacks. This
+  keeps the theme build-free. For production you may prefer to compile Tailwind
+  to a static stylesheet and dequeue the CDN — see `header.php`.
+- Fonts: Faustina (headlines), Poppins (UI/body), **Noto Sans Kannada**
+  (Kannada script), Source Code Pro (mono), plus Material Symbols icons.
+- Palette and typography are also exposed to the block editor via `theme.json`.
+- A `screenshot.png` (1200×900) is not bundled; add one to show a preview card
+  in **Appearance → Themes**.
+
+## Files
+
+```
+asp-editorial/
+├── style.css            Theme header + menu/content/fallback CSS
+├── theme.json           Editor palette, fonts, layout widths
+├── functions.php        Setup, enqueues, widgets, helpers
+├── header.php           <head>, Tailwind config, masthead, menus
+├── footer.php           Footer + menus
+├── sidebar.php          Author / popular / topics / video / widgets
+├── front-page.php       Editorial homepage
+├── index.php            Blog index fallback
+├── archive.php          Category/tag/author/date (Articles layout + filters)
+├── single.php           Single article
+├── page.php             Static page
+├── search.php           Search results
+├── searchform.php       Search form
+├── 404.php              Not found
+├── comments.php         Comments + form
+├── template-parts/
+│   └── content-list.php Horizontal article card
+└── assets/js/
+    └── interactions.js  Tabs, mobile nav, search, load-more, filters
+```
