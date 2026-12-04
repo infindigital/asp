@@ -49,10 +49,12 @@ in the title. This drives the language badge and the archive filter pills.
 
 ### About page
 
-Create a **Page** titled "About" (slug `about`) — the theme's `page-about.php`
-template applies automatically and shows the full styled biography (early life,
-Career, languages) out of the box. Add your own content in the editor to
-override the built-in text; a Featured image becomes the lead photo.
+**Activating the theme automatically creates a published "About" page** (slug
+`about`) and the nav links to it — so `/about/` works right away, showing the
+full styled biography (early life, Career, languages) via `page-about.php`.
+Add your own content to that page in the editor to override the built-in text;
+a Featured image becomes the lead photo. (If an `about` page already exists, the
+theme leaves it untouched.)
 
 ### Front page
 

@@ -251,6 +251,29 @@ function asp_primary_menu_fallback() {
 }
 
 /**
+ * On theme activation, make sure the About page exists so /about/ works
+ * immediately (the page-about.php template renders the built-in biography
+ * when the page has no editor content). Runs once, on switching to this theme.
+ */
+function asp_editorial_after_switch_theme() {
+	$existing = get_page_by_path( 'about' );
+	if ( ! $existing ) {
+		$page_id = wp_insert_post( array(
+			'post_title'   => __( 'About', 'asp-editorial' ),
+			'post_name'    => 'about',
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'post_content' => '', // Empty → page-about.php shows the built-in biography.
+			'post_author'  => get_current_user_id(),
+		) );
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_option( 'asp_editorial_about_page', (int) $page_id );
+		}
+	}
+}
+add_action( 'after_switch_theme', 'asp_editorial_after_switch_theme' );
+
+/**
  * Trim the excerpt and keep it tidy.
  */
 function asp_editorial_excerpt_length( $length ) {
