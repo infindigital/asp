@@ -251,13 +251,19 @@ function asp_primary_menu_fallback() {
 }
 
 /**
- * On theme activation, make sure the About page exists so /about/ works
- * immediately (the page-about.php template renders the built-in biography
- * when the page has no editor content). Runs once, on switching to this theme.
+ * Make sure the About page exists so /about/ works immediately (page-about.php
+ * renders the built-in biography when the page has no editor content).
+ *
+ * Runs once per site: on theme activation, and — as a safety net for the case
+ * where the theme files were overwritten in place (which does not re-fire
+ * activation) — on the next admin page load. A one-time flag means it never
+ * recreates the page if it is later deleted on purpose.
  */
-function asp_editorial_after_switch_theme() {
-	$existing = get_page_by_path( 'about' );
-	if ( ! $existing ) {
+function asp_editorial_maybe_create_about() {
+	if ( get_option( 'asp_editorial_about_done' ) ) {
+		return;
+	}
+	if ( ! get_page_by_path( 'about' ) ) {
 		$page_id = wp_insert_post( array(
 			'post_title'   => __( 'About', 'asp-editorial' ),
 			'post_name'    => 'about',
@@ -270,8 +276,10 @@ function asp_editorial_after_switch_theme() {
 			update_option( 'asp_editorial_about_page', (int) $page_id );
 		}
 	}
+	update_option( 'asp_editorial_about_done', 1 );
 }
-add_action( 'after_switch_theme', 'asp_editorial_after_switch_theme' );
+add_action( 'after_switch_theme', 'asp_editorial_maybe_create_about' );
+add_action( 'admin_init', 'asp_editorial_maybe_create_about' );
 
 /**
  * Trim the excerpt and keep it tidy.
