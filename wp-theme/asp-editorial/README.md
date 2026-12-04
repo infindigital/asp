@@ -47,6 +47,13 @@ in the title. This drives the language badge and the archive filter pills.
   (Home, Articles, Q & A, Quran in Kannada, Video, About) and optionally
   **Footer Menu**. Without a menu, a sensible fallback is shown.
 
+### About page
+
+Create a **Page** titled "About" (slug `about`) — the theme's `page-about.php`
+template applies automatically and shows the full styled biography (early life,
+Career, languages) out of the box. Add your own content in the editor to
+override the built-in text; a Featured image becomes the lead photo.
+
 ### Front page
 
 - **Settings → Reading → Your homepage displays**: either "Your latest posts"
@@ -89,6 +96,7 @@ asp-editorial/
 ├── archive.php          Category/tag/author/date (Articles layout + filters)
 ├── single.php           Single article
 ├── page.php             Static page
+├── page-about.php       About / biography page (auto-applies to slug "about")
 ├── search.php           Search results
 ├── searchform.php       Search form
 ├── 404.php              Not found

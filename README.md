@@ -11,6 +11,8 @@ An editorial / journalism site for Abdussalam Puthige (Editor-in-Chief,
 - `articles.html` — Articles category page: breadcrumb header, language
   filter pills (All / Kannada / English), a full article archive feed,
   and the shared sidebar. Cross-linked with the homepage nav/footer.
+- `about.html` — About / biography page: early life and Career sections,
+  a languages list, and the shared author/popular/topics/video sidebar.
 
 ## Stack
 
