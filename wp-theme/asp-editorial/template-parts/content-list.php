@@ -9,8 +9,8 @@ $asp_is_kannada = asp_is_kannada();
 $asp_badge      = $asp_is_kannada ? 'bg-surface-container-low text-primary' : 'bg-tertiary text-on-tertiary';
 ?>
 <article data-lang="<?php echo $asp_is_kannada ? 'kannada' : 'english'; ?>" <?php post_class( 'bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group' ); ?>>
-	<a href="<?php the_permalink(); ?>" class="block w-full sm:w-56 h-40 rounded-lg overflow-hidden shrink-0 border border-outline-variant">
-		<?php asp_card_image( 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter', 'press', 'asp-card' ); ?>
+	<a href="<?php the_permalink(); ?>" class="block w-full sm:w-56 self-start rounded-lg overflow-hidden shrink-0 border border-outline-variant">
+		<?php asp_card_image( 'w-full h-auto group-hover:scale-105 transition-transform duration-enter', 'press', 'asp-card' ); ?>
 	</a>
 	<div class="flex flex-col justify-between gap-gutter-sm flex-1">
 		<div class="flex flex-col gap-gutter-xs">

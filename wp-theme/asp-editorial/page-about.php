@@ -38,7 +38,7 @@ get_header();
 				if ( has_post_thumbnail() ) :
 					?>
 					<figure class="rounded-xl overflow-hidden border border-outline-variant">
-						<?php the_post_thumbnail( 'post-thumbnail', array( 'class' => 'w-full h-auto object-cover' ) ); ?>
+						<?php the_post_thumbnail( 'post-thumbnail', array( 'class' => 'w-full h-auto' ) ); ?>
 					</figure>
 					<?php
 				endif;
@@ -54,7 +54,7 @@ get_header();
 					if ( ! has_post_thumbnail() ) :
 						?>
 						<figure class="flex flex-col gap-gutter-sm">
-							<img src="<?php echo esc_url( asp_about_image( 'asp_about_lead_image', 'lecture' ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" class="w-full h-auto aspect-[16/8] object-cover rounded-xl border border-outline-variant">
+							<img src="<?php echo esc_url( asp_about_image( 'asp_about_lead_image', 'lecture' ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" class="w-full h-auto rounded-xl border border-outline-variant">
 						</figure>
 						<?php
 					endif;
@@ -72,7 +72,7 @@ get_header();
 						</p>
 
 						<div class="flex flex-col sm:flex-row gap-gutter-lg items-start pt-gutter-xs">
-							<img src="<?php echo esc_url( asp_about_image( 'asp_about_career_image', 'avatar' ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" class="w-full sm:w-64 h-48 object-cover rounded-lg border border-outline-variant shrink-0">
+							<img src="<?php echo esc_url( asp_about_image( 'asp_about_career_image', 'avatar' ) ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" loading="lazy" class="w-full sm:w-64 h-auto self-start rounded-lg border border-outline-variant shrink-0">
 							<p class="font-body text-body-md text-on-surface-variant text-pretty flex-1">
 								<?php echo wp_kses_post( asp_about_text( 'asp_about_career_p2' ) ); ?>
 							</p>

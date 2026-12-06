@@ -87,6 +87,20 @@ block editor — that overrides the built-in biography entirely.
 - Mark a post **Sticky** (Post → Visibility → Stick to the top) to pin it as
   the hero; otherwise the newest post becomes the hero.
 
+### Images are shown uncropped
+
+Content images (article cards, list thumbnails, the featured image on posts /
+pages / About, the Quran cards and the sidebar video) display at their **full,
+natural aspect ratio** — nothing is cropped, so card heights vary with each
+photo's shape. The registered image sizes use soft-crop (scale-to-fit), so new
+uploads are never cropped. **For images uploaded *before* this change**, run a
+*Regenerate Thumbnails* plugin once (or re-upload them) so their resized files
+are rebuilt uncropped.
+
+Two deliberate exceptions keep their shape: the **homepage hero** (a headline
+sits over the photo, so it fills its banner) and the **round profile avatars /
+logo** (cropped to a circle).
+
 ### Featured images & author
 
 - Set a **Featured image** on each post (used for cards/hero). Posts without one

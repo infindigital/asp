@@ -109,8 +109,8 @@
 					<span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">videocam</span>
 				</header>
 				<a href="<?php the_permalink(); ?>" class="flex flex-col gap-gutter-sm group">
-					<div class="relative aspect-video rounded-lg overflow-hidden border border-outline-variant">
-						<?php asp_card_image( 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter', 'lecture', 'asp-card' ); ?>
+					<div class="relative rounded-lg overflow-hidden border border-outline-variant">
+						<?php asp_card_image( 'w-full h-auto group-hover:scale-105 transition-transform duration-enter', 'lecture', 'asp-card' ); ?>
 						<div class="absolute inset-0 bg-on-surface/30 flex items-center justify-center"><span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary text-on-primary"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings:'FILL' 1;" aria-hidden="true">play_arrow</span></span></div>
 					</div>
 					<h4 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state"><?php the_title(); ?></h4>

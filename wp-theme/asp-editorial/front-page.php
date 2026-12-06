@@ -85,7 +85,7 @@ get_header();
 						while ( $query->have_posts() ) : $query->the_post();
 							?>
 							<a href="<?php the_permalink(); ?>" class="py-gutter-md first:pt-0 last:pb-0 flex items-start gap-gutter-md group">
-								<?php asp_card_image( 'w-16 h-16 rounded-md object-cover shrink-0 border border-outline-variant', $demo_key, 'asp-thumb' ); ?>
+								<?php asp_card_image( 'w-16 h-auto rounded-md shrink-0 border border-outline-variant', $demo_key, 'asp-thumb' ); ?>
 								<div class="flex flex-col gap-gutter-xs">
 									<h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state"><?php the_title(); ?></h3>
 									<span class="font-label text-label-md text-on-surface-variant tabular-nums"><?php echo esc_html( get_the_date() ); ?></span>
@@ -140,8 +140,8 @@ get_header();
 							$q->the_post();
 							?>
 							<a href="<?php the_permalink(); ?>" class="group bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hover:border-primary transition-colors duration-enter">
-								<div class="relative aspect-video overflow-hidden">
-									<?php asp_card_image( 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter', $demo_key, 'asp-card' ); ?>
+								<div class="relative overflow-hidden">
+									<?php asp_card_image( 'w-full h-auto group-hover:scale-105 transition-transform duration-enter', $demo_key, 'asp-card' ); ?>
 									<span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full <?php echo esc_attr( $badge_class ); ?> font-label text-label-md"><?php echo esc_html( $heading ); ?></span>
 								</div>
 								<div class="p-gutter-lg flex flex-col gap-gutter-sm">
@@ -157,7 +157,7 @@ get_header();
 									$q->the_post();
 									?>
 									<a href="<?php the_permalink(); ?>" class="py-gutter-md flex items-center gap-gutter-md group">
-										<?php asp_card_image( 'w-14 h-14 rounded-md object-cover shrink-0 border border-outline-variant', $demo_key, 'asp-thumb' ); ?>
+										<?php asp_card_image( 'w-14 h-auto rounded-md shrink-0 border border-outline-variant', $demo_key, 'asp-thumb' ); ?>
 										<div class="flex flex-col gap-gutter-xs"><h4 class="font-body text-body-md text-on-surface group-hover:text-primary transition-colors duration-state"><?php the_title(); ?></h4><span class="font-label text-label-md text-on-surface-variant tabular-nums"><?php echo esc_html( get_the_date() ); ?></span></div>
 									</a>
 									<?php
@@ -234,13 +234,14 @@ get_header();
 					</div>
 					<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
 						<?php $k = 0; while ( $quran->have_posts() ) : $quran->the_post(); $k++; ?>
-							<a href="<?php the_permalink(); ?>" class="relative rounded-xl overflow-hidden border border-outline-variant min-h-64 flex flex-col justify-end group">
-								<?php asp_card_image( 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-enter', ( 1 === $k ? 'quran1' : 'quran2' ), 'asp-card' ); ?>
-								<div class="absolute inset-0 bg-gradient-to-t from-on-surface via-on-surface/60 to-transparent opacity-90"></div>
-								<div class="relative z-10 p-gutter-lg flex flex-col gap-gutter-sm">
-									<span class="self-start px-gutter-sm py-gutter-xs rounded-full <?php echo 1 === $k ? 'bg-tertiary text-on-tertiary' : 'bg-primary text-on-primary'; ?> font-label text-label-md"><?php echo 1 === $k ? esc_html__( 'Kannada Translation', 'asp-editorial' ) : esc_html__( 'Commentary', 'asp-editorial' ); ?></span>
-									<h3 class="font-headline text-headline-sm text-on-primary text-balance"><?php the_title(); ?></h3>
-									<span class="font-label text-label-md text-inverse-on-surface tabular-nums"><?php echo esc_html( get_the_author() . ' · ' . get_the_date() ); ?></span>
+							<a href="<?php the_permalink(); ?>" class="group bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant flex flex-col hover:border-primary transition-colors duration-enter">
+								<div class="relative overflow-hidden">
+									<?php asp_card_image( 'w-full h-auto group-hover:scale-105 transition-transform duration-enter', ( 1 === $k ? 'quran1' : 'quran2' ), 'asp-card' ); ?>
+									<span class="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-gutter-xs rounded-full <?php echo 1 === $k ? 'bg-tertiary text-on-tertiary' : 'bg-primary text-on-primary'; ?> font-label text-label-md"><?php echo 1 === $k ? esc_html__( 'Kannada Translation', 'asp-editorial' ) : esc_html__( 'Commentary', 'asp-editorial' ); ?></span>
+								</div>
+								<div class="p-gutter-lg flex flex-col gap-gutter-sm">
+									<h3 class="font-headline text-headline-sm text-on-surface group-hover:text-primary transition-colors duration-state text-balance"><?php the_title(); ?></h3>
+									<span class="font-label text-label-md text-on-surface-variant tabular-nums"><?php echo esc_html( get_the_author() . ' · ' . get_the_date() ); ?></span>
 								</div>
 							</a>
 						<?php endwhile; ?>
@@ -276,7 +277,7 @@ get_header();
 							$cat_name = ! empty( $cats ) ? $cats[0]->name : asp_language_label();
 							?>
 							<article <?php echo $extra ? 'data-extra-post' : ''; ?> class="<?php echo $extra ? 'hidden' : 'flex'; ?> bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex-col sm:flex-row gap-gutter-lg hover:border-primary transition-colors duration-state group">
-								<?php asp_card_image( 'w-full sm:w-48 h-36 rounded-md object-cover shrink-0 border border-outline-variant', 'civic', 'asp-card' ); ?>
+								<?php asp_card_image( 'w-full sm:w-48 h-auto self-start rounded-md shrink-0 border border-outline-variant', 'civic', 'asp-card' ); ?>
 								<div class="flex flex-col justify-between gap-gutter-sm flex-1">
 									<div class="flex flex-col gap-gutter-xs">
 										<div class="flex items-center gap-gutter-sm"><span class="font-label text-label-md text-primary"><?php echo esc_html( $cat_name ); ?></span><span class="text-outline" aria-hidden="true">·</span><span class="font-label text-label-md text-on-surface-variant tabular-nums"><?php echo esc_html( get_the_date() ); ?></span></div>

@@ -40,9 +40,11 @@ function asp_editorial_setup() {
 		'footer'  => __( 'Footer Menu', 'asp-editorial' ),
 	) );
 
-	set_post_thumbnail_size( 1200, 675, true );
-	add_image_size( 'asp-card', 640, 360, true );
-	add_image_size( 'asp-thumb', 160, 160, true );
+	// Soft-crop (scale, don't crop): sizes bound the longest side and keep the
+	// image's natural aspect ratio, so thumbnails are never physically cropped.
+	set_post_thumbnail_size( 1200, 1200, false );
+	add_image_size( 'asp-card', 800, 800, false );
+	add_image_size( 'asp-thumb', 300, 300, false );
 }
 add_action( 'after_setup_theme', 'asp_editorial_setup' );
 

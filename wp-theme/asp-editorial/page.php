@@ -23,7 +23,7 @@ get_header();
 
 					<?php if ( has_post_thumbnail() ) : ?>
 						<figure class="rounded-xl overflow-hidden border border-outline-variant">
-							<?php the_post_thumbnail( 'post-thumbnail', array( 'class' => 'w-full h-auto object-cover' ) ); ?>
+							<?php the_post_thumbnail( 'post-thumbnail', array( 'class' => 'w-full h-auto' ) ); ?>
 						</figure>
 					<?php endif; ?>
 
