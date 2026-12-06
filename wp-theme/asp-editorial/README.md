@@ -52,9 +52,19 @@ in the title. This drives the language badge and the archive filter pills.
 **Activating the theme automatically creates a published "About" page** (slug
 `about`) and the nav links to it — so `/about/` works right away, showing the
 full styled biography (early life, Career, languages) via `page-about.php`.
-Add your own content to that page in the editor to override the built-in text;
-a Featured image becomes the lead photo. (If an `about` page already exists, the
-theme leaves it untouched.)
+(If an `about` page already exists, the theme leaves it untouched.)
+
+**Editing the built-in biography — no code.** Go to **Appearance → Customize →
+About Page**. There you get two image slots — **Lead image** (top photo) and
+**Career image** (beside the Career text) — plus text boxes for the subtitle,
+each paragraph, and the two comma-separated language lists. Change them anytime;
+the live preview updates as you type. The author sidebar card (role + short bio)
+is editable under **Appearance → Customize → Author Card**.
+
+Precedence for the lead photo: a **Featured image** set on the About page wins;
+otherwise the **Lead image** Customizer slot is used; otherwise a placeholder.
+To replace the whole layout, just add your own content to the About page in the
+block editor — that overrides the built-in biography entirely.
 
 ### Front page
 

@@ -293,3 +293,139 @@ function asp_editorial_excerpt_more( $more ) {
 	return '…';
 }
 add_filter( 'excerpt_more', 'asp_editorial_excerpt_more' );
+
+/**
+ * Default copy for the built-in About biography. Shared by the Customizer (as
+ * control defaults) and page-about.php (as render fallbacks) so the two never
+ * drift. Every value here is editable under Appearance → Customize → About Page.
+ *
+ * @return array Setting key => default string.
+ */
+function asp_about_defaults() {
+	return array(
+		'asp_about_subtitle'    => __( "Journalist, author and translator of the Holy Qur'an into Kannada — Editor-in-Chief of Varthabharathi.", 'asp-editorial' ),
+		'asp_about_intro'       => __( 'Born in 1964 in Ganjimutt, a small village of <span class="text-primary font-medium">Dakshina Kannada</span> district where his father Maulana Muhammed Shafi, a theologian, was working as Imam of a Masjid. He went to school in Bailur, Adi-Udupi and Udupi. He completed his graduation under ICE, University of Madras and later pursued studies in Law at SDM Law College, Mangalore. In the meantime he chose journalism as his profession and began his career as a sub-editor in a Kannada weekly magazine in Mangalore. He studied Arabic, Persian, <span class="text-primary font-medium">Urdu</span>, Islamic theology and Muslim History under his father Maulana Shafi Saheb and later under Moulana Sayyed Yunus Saheb.', 'asp-editorial' ),
+		'asp_about_career_p1'   => __( "During his career as a journalist, apart from reporting and writing his own articles, he translated many Urdu and English books into Kannada language. He was one of the members of the committee that edited the Kannada translation of the Urdu work <em>Thalkhees Thafheemul Quran</em>, titled <em>Qur'an Vyakhyana</em>. He has authored a few books in Kannada and English. His most famous English work, <em>Towards Performing Da'wah</em>, was published in UK by the International Council for Islamic Information (ICII), Leicester.", 'asp-editorial' ),
+		'asp_about_career_p2'   => __( 'In 1996, Mr. Puthige, along with his associate Mr. Yaseen Malpe, launched Madhyama Kendra (Media Center), Bangalore, which is a well known institution in the State today. Its principal objective is to educate the masses on Media, Mass Communication and related topics. He is the director of the Institute of Media Studies, Bangalore, that has conducted several studies on the prevailing trends, bias and prejudices in the mainstream Media, focusing particularly on the misrepresentation, under-representation and negative stereotyping of various communities in the regional Kannada Media.', 'asp-editorial' ),
+		'asp_about_quran'       => __( "<em>'Kannadadalli Qur'an Anuvada'</em> is his most celebrated work so far. It is his own translation of the entire Holy Qur'an in the Kannada language, with brief notes. Its first edition was released on 1 September 2012 by Rajarshi Dr. Virendra Heggade, Dharmadhikari of Shree Kshetra, Dharmasthala. This work has already seen 4 editions. Its third edition was published in Dubai by the Department of Islamic Affairs, Government of Dubai, UAE. The releasing ceremony in Dubai was inaugurated by Mr. MK Lootah, Ambassador of India in UAE. This lucid translation of the Qur'an is available online. The same is also available as an Android application on the Google Play store for free, with the title <em>'Quran in Kannada'</em>.", 'asp-editorial' ),
+		'asp_about_langs_intro' => __( 'Puthige has served as Chief Resource Person in dozens of media workshops both in India and abroad. He is known for his proficiency in languages such as Kannada, Urdu, English, Hindi, Beary and Tulu. He can communicate in Malayalam, Tamil and Nawayat languages. Asked about Arabic and Persian, he says he is a serious student of both these languages.', 'asp-editorial' ),
+		'asp_about_fluent'      => __( 'Kannada, Urdu, English, Hindi, Beary, Tulu', 'asp-editorial' ),
+		'asp_about_other'       => __( 'Malayalam, Tamil, Nawayat, Arabic, Persian', 'asp-editorial' ),
+	);
+}
+
+/**
+ * Get an About-page text setting, falling back to the built-in default.
+ */
+function asp_about_text( $key ) {
+	$defaults = asp_about_defaults();
+	$default  = isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+	return get_theme_mod( $key, $default );
+}
+
+/**
+ * Get an About-page image URL: the Customizer upload if set, else a demo image.
+ */
+function asp_about_image( $key, $demo_key ) {
+	$url = get_theme_mod( $key, '' );
+	return $url ? $url : asp_demo_img( $demo_key );
+}
+
+/**
+ * Split a comma-separated setting into a trimmed list (Languages chips).
+ */
+function asp_about_list( $key ) {
+	return array_values( array_filter( array_map( 'trim', explode( ',', (string) asp_about_text( $key ) ) ) ) );
+}
+
+/**
+ * Register Customizer sections so the author card and the About biography can
+ * be edited (images and text) from Appearance → Customize — no code or re-zip.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer manager.
+ */
+function asp_editorial_customize_register( $wp_customize ) {
+	// Author card (sidebar).
+	$wp_customize->add_section( 'asp_author_section', array(
+		'title'    => __( 'Author Card', 'asp-editorial' ),
+		'priority' => 30,
+	) );
+	$wp_customize->add_setting( 'asp_author_role', array(
+		'default'           => __( 'Editor-in-Chief · Varthabharathi', 'asp-editorial' ),
+		'sanitize_callback' => 'sanitize_text_field',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'asp_author_role', array(
+		'label'   => __( 'Author role / title', 'asp-editorial' ),
+		'section' => 'asp_author_section',
+		'type'    => 'text',
+	) );
+	$wp_customize->add_setting( 'asp_author_bio', array(
+		'default'           => '',
+		'sanitize_callback' => 'sanitize_textarea_field',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'asp_author_bio', array(
+		'label'       => __( 'Author short bio', 'asp-editorial' ),
+		'description' => __( 'Shown in the sidebar author card. Leave blank to use the site tagline / default.', 'asp-editorial' ),
+		'section'     => 'asp_author_section',
+		'type'        => 'textarea',
+	) );
+
+	// About page.
+	$wp_customize->add_section( 'asp_about_section', array(
+		'title'       => __( 'About Page', 'asp-editorial' ),
+		'description' => __( 'Images and text for the built-in biography. Used while the About page has no editor content of its own; add content to the About page in the editor to override everything here.', 'asp-editorial' ),
+		'priority'    => 31,
+	) );
+
+	$defaults = asp_about_defaults();
+
+	// Two image slots.
+	$wp_customize->add_setting( 'asp_about_lead_image', array(
+		'default'           => '',
+		'sanitize_callback' => 'esc_url_raw',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'asp_about_lead_image', array(
+		'label'       => __( 'Lead image (top)', 'asp-editorial' ),
+		'description' => __( 'Large photo at the top of the biography. (A Featured image set on the About page takes precedence.)', 'asp-editorial' ),
+		'section'     => 'asp_about_section',
+	) ) );
+
+	$wp_customize->add_setting( 'asp_about_career_image', array(
+		'default'           => '',
+		'sanitize_callback' => 'esc_url_raw',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'asp_about_career_image', array(
+		'label'       => __( 'Career image', 'asp-editorial' ),
+		'description' => __( 'Photo shown beside the Career text.', 'asp-editorial' ),
+		'section'     => 'asp_about_section',
+	) ) );
+
+	// Text slots.
+	$text_controls = array(
+		'asp_about_subtitle'    => array( __( 'Subtitle (under the title)', 'asp-editorial' ), 'text' ),
+		'asp_about_intro'       => array( __( 'Intro paragraph', 'asp-editorial' ), 'textarea' ),
+		'asp_about_career_p1'   => array( __( 'Career — paragraph 1', 'asp-editorial' ), 'textarea' ),
+		'asp_about_career_p2'   => array( __( 'Career — paragraph 2 (beside photo)', 'asp-editorial' ), 'textarea' ),
+		'asp_about_quran'       => array( __( "Qur'an translation paragraph", 'asp-editorial' ), 'textarea' ),
+		'asp_about_langs_intro' => array( __( 'Languages — intro paragraph', 'asp-editorial' ), 'textarea' ),
+		'asp_about_fluent'      => array( __( 'Fluent languages (comma-separated)', 'asp-editorial' ), 'text' ),
+		'asp_about_other'       => array( __( 'Other languages (comma-separated)', 'asp-editorial' ), 'text' ),
+	);
+	foreach ( $text_controls as $key => $meta ) {
+		$wp_customize->add_setting( $key, array(
+			'default'           => isset( $defaults[ $key ] ) ? $defaults[ $key ] : '',
+			'sanitize_callback' => 'wp_kses_post',
+			'transport'         => 'refresh',
+		) );
+		$wp_customize->add_control( $key, array(
+			'label'   => $meta[0],
+			'section' => 'asp_about_section',
+			'type'    => $meta[1],
+		) );
+	}
+}
+add_action( 'customize_register', 'asp_editorial_customize_register' );
