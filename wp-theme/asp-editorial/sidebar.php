@@ -35,17 +35,12 @@
 			<a href="<?php echo esc_url( $about_url ); ?>" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface hover:text-primary transition-colors duration-state"><span class="font-label text-label-md"><?php esc_html_e( 'Biography', 'asp-editorial' ); ?></span></a>
 			<a href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low text-on-surface hover:text-primary transition-colors duration-state"><span class="font-label text-label-md"><?php esc_html_e( 'Contact', 'asp-editorial' ); ?></span></a>
 		</div>
+		<?php asp_render_social( 'justify-center pt-gutter-xs' ); ?>
 	</section>
 
 	<?php
-	// Popular posts — by comment count, then date.
-	$popular = new WP_Query( array(
-		'posts_per_page'      => 3,
-		'orderby'             => 'comment_count',
-		'order'               => 'DESC',
-		'ignore_sticky_posts' => 1,
-		'no_found_rows'       => true,
-	) );
+	// Popular posts — most engaged: views, then comments, then recency.
+	$popular = asp_popular_query( 3 );
 	if ( $popular->have_posts() ) :
 		?>
 		<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">

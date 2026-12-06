@@ -29,6 +29,8 @@
 				</nav>
 			<?php endif; ?>
 
+			<?php asp_render_social(); ?>
+
 			<a href="#asp-content" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state">
 				<span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">arrow_upward</span>
 				<span class="font-label text-label-lg"><?php esc_html_e( 'Back to Top', 'asp-editorial' ); ?></span>

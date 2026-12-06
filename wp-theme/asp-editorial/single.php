@@ -15,6 +15,7 @@ get_header();
 			<?php
 			while ( have_posts() ) :
 				the_post();
+				asp_register_post_view( get_the_ID() );
 				?>
 				<article <?php post_class( 'flex flex-col gap-gutter-lg' ); ?>>
 

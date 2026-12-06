@@ -98,8 +98,8 @@ get_header();
 						echo '<p class="font-body text-body-sm text-on-surface-variant py-gutter-md">' . esc_html__( 'No posts yet.', 'asp-editorial' ) . '</p>';
 					endif;
 				};
-				$popular_q = new WP_Query( array( 'posts_per_page' => 4, 'orderby' => 'comment_count', 'order' => 'DESC', 'ignore_sticky_posts' => 1, 'no_found_rows' => true ) );
-				$recent_q  = new WP_Query( array( 'posts_per_page' => 4, 'ignore_sticky_posts' => 1, 'no_found_rows' => true ) );
+				$popular_q = asp_popular_query( 4 ); // Most engaged: views, then comments, then date.
+				$recent_q  = new WP_Query( array( 'posts_per_page' => 4, 'ignore_sticky_posts' => 1, 'no_found_rows' => true ) ); // Recently added.
 				?>
 				<div role="tabpanel" id="panel-popular" aria-labelledby="tab-popular" tabindex="0" class="flex flex-col divide-y divide-outline-variant">
 					<?php $render_digest( $popular_q, 'press' ); ?>

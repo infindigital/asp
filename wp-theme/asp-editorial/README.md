@@ -47,6 +47,20 @@ in the title. This drives the language badge and the archive filter pills.
   (Home, Articles, Q & A, Quran in Kannada, Video, About) and optionally
   **Footer Menu**. Without a menu, a sensible fallback is shown.
 
+### Social links
+
+**Appearance → Customize → Social Links**: paste profile URLs for Facebook, X,
+Instagram, YouTube, WhatsApp and an email address. Icons appear in the footer
+and the sidebar author card (About page included). Blank fields are hidden.
+
+### Popular vs Recent
+
+The homepage digest (and the sidebar "Popular Posts") rank **Popular** by real
+engagement — **page views first, then comment count, then recency** — while
+**Recent** is simply the newest posts. Views are counted automatically on each
+single-post visit (stored in the `asp_views` post meta); a fresh site shows the
+newest posts under Popular until views accumulate.
+
 ### About page
 
 **Activating the theme automatically creates a published "About" page** (slug
