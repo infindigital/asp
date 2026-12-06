@@ -101,9 +101,6 @@
 			</nav>
 
 			<div class="flex items-center gap-gutter-sm shrink-0">
-				<div class="hidden sm:flex items-center p-gutter-xs rounded-full bg-surface-container-low border border-outline-variant" role="group" aria-label="<?php esc_attr_e( 'Language edition', 'asp-editorial' ); ?>">
-					<span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest text-on-surface"><span class="font-label text-label-md">EN / ಕನ್ನಡ</span></span>
-				</div>
 				<button type="button" id="asp-nav-toggle" aria-label="<?php esc_attr_e( 'Open navigation menu', 'asp-editorial' ); ?>" aria-expanded="false" aria-controls="asp-mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state cursor-pointer">
 					<span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
 				</button>

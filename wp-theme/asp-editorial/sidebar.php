@@ -13,11 +13,14 @@
 	$about_url  = $about_page ? get_permalink( $about_page ) : home_url( '/' );
 	?>
 	<section id="about" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md scroll-mt-24">
-		<?php if ( has_custom_logo() ) : ?>
-			<span class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary inline-flex items-center justify-center bg-surface-container"><?php the_custom_logo(); ?></span>
-		<?php else : ?>
-			<img src="<?php echo esc_url( asp_demo_img( 'avatar' ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" loading="lazy" class="w-24 h-24 rounded-full object-cover border-2 border-primary">
-		<?php endif; ?>
+		<?php
+		// Author portrait: the Custom Logo if set, else the demo avatar. One plain
+		// image either way so it always crop-fills the circle and stays centered.
+		$asp_logo_id  = get_theme_mod( 'custom_logo' );
+		$asp_logo_url = $asp_logo_id ? wp_get_attachment_image_url( $asp_logo_id, 'medium' ) : '';
+		$asp_avatar   = $asp_logo_url ? $asp_logo_url : asp_demo_img( 'avatar' );
+		?>
+		<img src="<?php echo esc_url( $asp_avatar ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" loading="lazy" class="w-24 h-24 rounded-full object-cover border-2 border-primary">
 		<div class="flex flex-col gap-gutter-xs">
 			<h2 class="font-headline text-headline-md text-on-surface"><?php bloginfo( 'name' ); ?></h2>
 			<span class="font-label text-label-md text-primary"><?php echo esc_html( get_theme_mod( 'asp_author_role', __( 'Editor-in-Chief · Varthabharathi', 'asp-editorial' ) ) ); ?></span>
