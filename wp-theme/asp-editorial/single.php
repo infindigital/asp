@@ -45,7 +45,7 @@ get_header();
 
 					<?php if ( has_post_thumbnail() ) : ?>
 						<figure class="rounded-xl overflow-hidden border border-outline-variant">
-							<?php the_post_thumbnail( 'post-thumbnail', array( 'class' => 'w-full h-auto' ) ); ?>
+							<?php the_post_thumbnail( 'large', array( 'class' => 'w-full h-auto' ) ); ?>
 						</figure>
 					<?php endif; ?>
 
